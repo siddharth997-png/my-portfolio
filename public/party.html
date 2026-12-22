@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas Party</title>
+<meta name="claude:search" content="A Christmas party landing page. It shows the party details, and visitors can toggle disco mode and spin for a party dare. Dark navy and green with string lights and falling snow.">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@300;600&family=Henny+Penny&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1B1E2F;--card:#252940;--g:#34D176;--r:#FF5C6C;--y:#FFD166;--t:#fff;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body{background:var(--bg);color:var(--t);font:300 17px/1.6 Poppins,sans-serif;overflow-x:hidden}
+main{max-width:760px;margin:auto;padding:0 20px 60px;text-align:center}
+.lights{display:flex;justify-content:space-around;border-top:2px solid #55597a}
+.lights i{width:12px;height:18px;border-radius:50%;background:var(--c);box-shadow:0 0 14px var(--c);animation:tw 1.4s infinite alternate}
+.lights i:nth-child(3n){--c:var(--r)}.lights i:nth-child(3n+1){--c:var(--g)}.lights i:nth-child(3n+2){--c:var(--y)}
+.lights i:nth-child(even){animation-delay:.7s}
+@keyframes tw{to{opacity:.25}}
+h1,h2{font-family:'Mountains of Christmas',cursive}
+h1{font-size:clamp(3rem,13vw,6rem);line-height:1.05;color:var(--g);padding:64px 0 20px}
+h2{font-size:2.2rem;color:var(--y);margin:48px 0 14px}
+button{font:600 1rem Poppins,sans-serif;border:2px solid var(--g);border-radius:99px;padding:12px 24px;background:var(--g);color:var(--bg);cursor:pointer;transition:transform .15s;margin-top:20px}
+button:hover{transform:translateY(-3px) rotate(-2deg)}
+button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.box{background:var(--card);border:2px dashed var(--r);border-radius:20px;padding:24px;margin-top:32px}
+.venue,.venue strong{font-family:'Henny Penny',cursive}
+nav{display:flex;justify-content:center;gap:12px;padding-top:8px}
+nav button[aria-selected="false"]{background:transparent;color:var(--g)}
+#organizers li{list-style:none;background:var(--card);border:2px dashed var(--r);border-radius:20px;padding:16px;margin-top:14px}
+#organizers b{display:block;color:var(--y);font:400 1.4rem 'Henny Penny',cursive}
+.box strong{color:var(--y);font-size:1.3rem;display:block}
+.snow{position:fixed;top:-20px;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(40px,110vh) rotate(360deg)}}
+body.disco{animation:disco 1.2s infinite}
+@keyframes disco{33%{background:#3a1c3f}66%{background:#123b39}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.snow{display:none}}
+</style>
+</head>
+<body>
+<div class="lights" id="lights"></div>
+<main>
+<nav role="tablist">
+<button role="tab" id="tab-party" aria-selected="true">Party</button>
+<button role="tab" id="tab-organizers" aria-selected="false">Organizers</button>
+</nav>
+<section id="organizers" hidden>
+<h1>Organizers 🎅</h1>
+<ul>
+<li><b>🎉 Siddharth</b>Funnest person ever 🤩</li>
+<li><b>🧠 Rohit</b>AIR 192 🏆</li>
+<li><b>✨ Aishwarya</b>Funnest sober person 🧃</li>
+<li><b>💪 Paras</b>Jacked nerd 🤓</li>
+<li><b>🏋️‍♀️ Deepali</b>Jacked girl 🔥</li>
+<li><b>😎 Lavish</b>Cool Amazonian 📦</li>
+</ul>
+</section>
+<section id="party">
+<h1>Sleigh the night 🎄</h1>
+<p>Drinks, games, karaoke, dancing, banter and laughing till it hurts.</p>
+<button id="disco" aria-pressed="false">Start disco mode</button>
+
+<div class="box venue">
+<strong>25th December, 8 pm</strong>
+📍 Haha, wouldn’t you like to know<br>(ping for more details)
+</div>
+
+<h2>What’s going down</h2>
+<p>🍹 Drinks that make everyone a better dancer<br>
+🎲 Games that will test your friendships<br>
+🎤 Karaoke, talent strictly optional<br>
+💃 Dancing till the neighbours join or complain</p>
+
+<h2>Spin for your dare</h2>
+<div class="box" id="fate" aria-live="polite">Go on, we dare you.</div>
+<button id="spin">Spin</button>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+for(let i=0;i<14;i++)$('lights').appendChild(document.createElement('i'));
+for(let i=0;i<30;i++){const s=document.createElement('span');s.className='snow';s.textContent='❄';s.setAttribute('aria-hidden','true');s.style.cssText=`left:${Math.random()*100}vw;opacity:${.2+Math.random()*.5};animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*9}s`;document.body.appendChild(s)}
+const tabs=['party','organizers'];
+tabs.forEach(t=>$('tab-'+t).onclick=()=>tabs.forEach(x=>{$(x).hidden=x!==t;$('tab-'+x).setAttribute('aria-selected',x===t)}));
+$('disco').onclick=e=>{const on=document.body.classList.toggle('disco');e.target.textContent=on?'Stop disco mode':'Start disco mode';e.target.setAttribute('aria-pressed',on)};
+const fates=['Sing a karaoke song picked by the person on your left.','Show your signature dance move and give it a name.','Confess your most embarrassing crush story, or dance for 30 seconds.','Flirt with the Christmas tree. Make it convincing.','Roast Santa for 30 seconds.','Give the person on your right a wildly dramatic compliment.','Do your best impression of someone here. The room guesses who.'];
+let last=-1;
+$('spin').onclick=()=>{let i;do{i=Math.floor(Math.random()*fates.length)}while(i===last);last=i;$('fate').textContent=fates[i]};
+</script>
+</body>
+</html>
