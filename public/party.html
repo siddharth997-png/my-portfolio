@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Christmas Party</title>
+<title>Christmas Party | 25th Dec, 7 pm</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Christmas Party 🎄 25th Dec, 7 pm">
+<meta property="og:description" content="Answer Santa’s riddle to unwrap the venue 🎁">
 <meta name="claude:search" content="A Christmas party landing page. It shows the party details, and visitors can toggle disco mode and spin for a party dare. Dark navy and green with string lights and falling snow.">
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@300;600&family=Henny+Penny&display=swap" rel="stylesheet">
 <style>
@@ -24,11 +27,38 @@ button{font:600 1rem Poppins,sans-serif;border:2px solid var(--g);border-radius:
 button:hover{transform:translateY(-3px) rotate(-2deg)}
 button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 .box{background:var(--card);border:2px dashed var(--r);border-radius:20px;padding:24px;margin-top:32px}
-.venue,.venue strong{font-family:'Henny Penny',cursive}
+.venue,.venue strong{font-family:'Mountains of Christmas',cursive;font-weight:700}
+.venue{font-size:1.35rem}
+.venue strong{font-size:1.8rem}
 nav{display:flex;justify-content:center;gap:12px;padding-top:8px}
 nav button[aria-selected="false"]{background:transparent;color:var(--g)}
 #organizers li{list-style:none;background:var(--card);border:2px dashed var(--r);border-radius:20px;padding:16px;margin-top:14px}
 #organizers b{display:block;color:var(--y);font:400 1.4rem 'Henny Penny',cursive}
+#answer{width:100%;margin-top:12px;padding:12px;border-radius:12px;border:2px solid var(--g);background:var(--bg);color:var(--t);font:400 1rem Poppins,sans-serif}
+#popup{margin:auto;max-width:min(90vw,420px);padding:32px 24px;text-align:center;background:var(--card);color:var(--t);border:3px solid var(--r);border-radius:24px;overflow:hidden}
+#popup[open]{animation:pop .5s ease-out}
+#popup::backdrop{background:rgba(10,12,24,.75)}
+#popup h2{margin:0 0 8px}
+.santa{font-size:5rem;line-height:1.2;animation:wiggle .6s infinite alternate}
+@keyframes pop{from{transform:scale(.3) rotate(-8deg);opacity:0}}
+@keyframes wiggle{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
+#verdict{margin-top:24px;font:700 1.35rem/1.4 'Mountains of Christmas',cursive}
+.marquee{overflow:hidden;white-space:nowrap;background:var(--r);color:var(--bg);font-weight:600;padding:8px 0;margin:8px 0 14px;transform:rotate(-1.5deg)}
+.marquee span{display:inline-block;animation:scroll 18s linear infinite}
+@keyframes scroll{to{transform:translateX(-50%)}}
+#party h1{animation:glow 1.8s ease-in-out infinite alternate}
+@keyframes glow{from{text-shadow:0 0 6px var(--g);color:var(--g)}to{text-shadow:0 0 24px var(--r);color:var(--y)}}
+.crew{font-size:2rem;display:flex;justify-content:center;gap:14px;margin-top:16px}
+.crew i{font-style:normal;animation:bop .5s ease-in-out infinite alternate}
+.crew i:nth-child(even){animation-delay:.5s}
+@keyframes bop{from{transform:translateY(0) rotate(-12deg)}to{transform:translateY(-12px) rotate(12deg)}}
+#count{display:flex;justify-content:center;gap:10px;margin-top:24px}
+#count div{background:var(--card);border:2px solid var(--y);border-radius:14px;min-width:70px;padding:8px;font-size:.8rem}
+#count b{display:block;font-size:1.8rem;color:var(--y);font-variant-numeric:tabular-nums}
+#party h1{padding:20px 0 0;font-size:clamp(2.6rem,11vw,6rem)}
+.venue{margin-top:24px;padding:16px}
+.marquee{margin-top:48px}
+.venue+p{margin-top:24px}
 .box strong{color:var(--y);font-size:1.3rem;display:block}
 .snow{position:fixed;top:-20px;pointer-events:none;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(40px,110vh) rotate(360deg)}}
@@ -47,34 +77,53 @@ body.disco{animation:disco 1.2s infinite}
 <section id="organizers" hidden>
 <h1>Organizers 🎅</h1>
 <ul>
-<li><b>🎉 Siddharth</b>Funnest person ever 🤩</li>
-<li><b>🧠 Rohit</b>AIR 192 🏆</li>
+<li><b>🎉 Siddharth</b>Chief Vibes officer 🤩</li>
+<li><b>😎 Rohit</b>Bakchod Number 1 🏆</li>
 <li><b>✨ Aishwarya</b>Funnest sober person 🧃</li>
 <li><b>💪 Paras</b>Jacked nerd 🤓</li>
 <li><b>🏋️‍♀️ Deepali</b>Jacked girl 🔥</li>
-<li><b>😎 Lavish</b>Cool Amazonian 📦</li>
+<li><b>😎 Lavish</b>Cool Guy 😎</li>
 </ul>
 </section>
 <section id="party">
 <h1>Sleigh the night 🎄</h1>
-<p>Drinks, games, karaoke, dancing, banter and laughing till it hurts.</p>
+<br>
+<p style="margin-top:8px">Welcome to the wildest Christmas party ever ✨</p>
+<div class="box venue">
+<strong>25th December, 7 pm</strong>
+<span id="venue" aria-live="polite">📍 Haha, wouldn’t you like to know</span><br>
+<p id="riddle">🎄 Answer Santa’s riddle below to unwrap the venue 🎁</p>
+<button id="reveal">Reveal the venue 🔐</button>
+<div id="gate" hidden>
+<p>🚨 Production is down. It’s Friday. It’s the most epic Christmas party. What do you do?</p>
+<textarea id="answer" rows="3" aria-label="Your answer" placeholder="Type the secret answer"></textarea>
+<button id="unlock">Unlock 🎁</button>
+<p id="verdict" aria-live="polite"></p>
+</div>
+</div>
+<p>Drinks 🍻, games 🎲, karaoke 🎤, dancing 💃, banter 😏 and laughing till it hurts 🤣</p>
+<div class="crew" aria-hidden="true"><i>💃</i><i>🎅</i><i>🕺</i><i>🦌</i><i>🍻</i></div>
+<div id="count"></div>
 <button id="disco" aria-pressed="false">Start disco mode</button>
 
-<div class="box venue">
-<strong>25th December, 8 pm</strong>
-📍 Haha, wouldn’t you like to know<br>(ping for more details)
-</div>
 
 <h2>What’s going down</h2>
-<p>🍹 Drinks that make everyone a better dancer<br>
-🎲 Games that will test your friendships<br>
-🎤 Karaoke, talent strictly optional<br>
-💃 Dancing till the neighbours join or complain</p>
+<p>🍹 Drinks that make everyone a better dancer 💃<br>
+🎲 Games that will test your friendships 🙈<br>
+🎤 Karaoke, talent strictly optional 🎤<br>
+💃 Dancing till the neighbours complain, or join 😂</p>
 
 <h2>Spin for your dare</h2>
 <div class="box" id="fate" aria-live="polite">Go on, we dare you.</div>
 <button id="spin">Spin</button>
 </section>
+<div class="marquee" aria-hidden="true"><span></span></div>
+<dialog id="popup" aria-labelledby="ho">
+<div class="santa" aria-hidden="true">🎅</div>
+<h2 id="ho">Ho ho ho!</h2>
+<p>Santa likes your answer. Welcome to the party! 🎉</p>
+<form method="dialog"><button>Show me the venue 📍</button></form>
+</dialog>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -82,6 +131,31 @@ for(let i=0;i<14;i++)$('lights').appendChild(document.createElement('i'));
 for(let i=0;i<30;i++){const s=document.createElement('span');s.className='snow';s.textContent='❄';s.setAttribute('aria-hidden','true');s.style.cssText=`left:${Math.random()*100}vw;opacity:${.2+Math.random()*.5};animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*9}s`;document.body.appendChild(s)}
 const tabs=['party','organizers'];
 tabs.forEach(t=>$('tab-'+t).onclick=()=>tabs.forEach(x=>{$(x).hidden=x!==t;$('tab-'+x).setAttribute('aria-selected',x===t)}));
+const SEALED='F3wDYy5N11tXCLJUrwSgTFNzW7NZWew3Vrcrq7SwDtEceGqTS+7BWkEHa5MIzOgb/oSb32GVCqAQDZgr+2kV';
+const oops=['❌ Wrong! Santa has added you to the naughty list.','❌ Nope. That fix broke three more things.','❌ Access denied. The samosa stays with Santa.','❌ Galat jawab! Go ping an organizer.'];
+let tries=0;
+async function openVenue(answer){
+const raw=Uint8Array.from(atob(SEALED),c=>c.charCodeAt(0));
+const word=new TextEncoder().encode(answer.toLowerCase().replace(/[^a-z0-9]/g,''));
+const base=await crypto.subtle.importKey('raw',word,'PBKDF2',false,['deriveKey']);
+const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:raw.slice(0,16),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(16,28)},key,raw.slice(28)))}
+$('reveal').onclick=()=>{$('gate').hidden=false;$('reveal').hidden=true;$('answer').focus()};
+$('unlock').onclick=async()=>{$('unlock').disabled=true;$('verdict').textContent='Santa is checking…';
+try{const place=await openVenue($('answer').value);$('venue').textContent='📍 '+place;$('gate').hidden=true;$('riddle').textContent='🥂 You’re on the nice list. See you there!';celebrate()}
+catch(e){$('verdict').textContent=oops[tries++%oops.length]}
+$('unlock').disabled=false};
+function celebrate(){
+$('popup').showModal();
+const icons=['🎄','🎁','⭐','🍬','🦌','❄️'];
+for(let i=0;i<50;i++){const s=document.createElement('span');s.className='snow';s.textContent=icons[i%icons.length];s.setAttribute('aria-hidden','true');s.style.cssText=`left:${Math.random()*95}%;font-size:${1+Math.random()*1.5}rem;animation:fall ${2+Math.random()*2}s ${Math.random()}s linear both`;$('popup').appendChild(s);s.onanimationend=()=>s.remove()}}
+document.querySelector('.marquee span').textContent='🎄 25 DEC • 7 PM 🍻 DRINKS 🎤 KARAOKE 💃 DANCING 🎲 GAMES '.repeat(6);
+function tick(){const left=new Date(2026,11,25,19)-Date.now();
+if(left<=0){$('count').textContent='🎉 It’s party time!';return}
+const s=Math.floor(left/1000);
+$('count').innerHTML=[[s/86400,'days'],[s/3600%24,'hours'],[s/60%60,'mins'],[s%60,'secs']].map(([v,l])=>`<div><b>${Math.floor(v)}</b>${l}</div>`).join('');
+setTimeout(tick,1000)}
+tick();
 $('disco').onclick=e=>{const on=document.body.classList.toggle('disco');e.target.textContent=on?'Stop disco mode':'Start disco mode';e.target.setAttribute('aria-pressed',on)};
 const fates=['Sing a karaoke song picked by the person on your left.','Show your signature dance move and give it a name.','Confess your most embarrassing crush story, or dance for 30 seconds.','Flirt with the Christmas tree. Make it convincing.','Roast Santa for 30 seconds.','Give the person on your right a wildly dramatic compliment.','Do your best impression of someone here. The room guesses who.'];
 let last=-1;
